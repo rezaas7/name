@@ -3,337 +3,191 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width,initial-scale=1" />
-  <title>نامه‌ای برای تو</title>
+  <title>روایتِ دو مسیر</title>
   <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;400;600&display=swap" rel="stylesheet">
   <style>
-    :root{
-      --bg-light:#f6f8fb;
-      --card-light:#ffffff;
-      --text-light:#0b1220;
-      --muted-light:#5b6b80;
-      --accent-from:#ff6b8a;
-      --accent-to:#ff9fb0;
-      --glass-light:rgba(11,18,32,0.04);
-
-      --bg-dark:#071426;
-      --card-dark:rgba(255,255,255,0.02);
-      --text-dark:#e6eef8;
-      --muted-dark:#9fb0c8;
-      --accent2-from:#7be0c7;
-      --accent2-to:#6bd4ff;
-      --glass-dark:rgba(255,255,255,0.03);
+    :root {
+      --bg: #070e18;
+      --card: rgba(255, 255, 255, 0.025);
+      --text: #e6eef8;
+      --muted: #8fa0b8;
     }
 
-    /* تم پیش‌فرض: روشن */
-    :root{
-      --bg: var(--bg-light);
-      --card: var(--card-light);
-      --text: var(--text-light);
-      --muted: var(--muted-light);
-      --accent-grad: linear-gradient(90deg,var(--accent-from),var(--accent-to));
-      --glass: var(--glass-light);
-      --shadow: 0 10px 32px rgba(2,6,23,0.06);
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      background: radial-gradient(circle at 50% 30%, #102035, var(--bg));
+      color: var(--text);
+      font-family: 'Vazirmatn', system-ui, sans-serif;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      overflow: hidden;
     }
 
-    body.dark{
-      --bg: linear-gradient(180deg,var(--bg-dark),#052233);
-      --card: linear-gradient(180deg,var(--card-dark), rgba(255,255,255,0.01));
-      --text: var(--text-dark);
-      --muted: var(--muted-dark);
-      --accent-grad: linear-gradient(90deg,var(--accent2-from),var(--accent2-to));
-      --glass: var(--glass-dark);
-      --shadow: 0 12px 40px rgba(2,6,23,0.6);
+    .card {
+      width: 100%;
+      max-width: 620px;
+      background: var(--card);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      backdrop-filter: blur(16px);
+      border-radius: 24px;
+      padding: 32px 24px;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.5);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      position: relative;
     }
 
-    /* پایه */
-    *{box-sizing:border-box}
-    html,body{height:100%}
-    body{
-      margin:0;font-family:'Vazirmatn',system-ui,Roboto,Arial;
-      background:var(--bg);color:var(--text);
-      display:flex;align-items:center;justify-content:center;padding:20px;
-      -webkit-font-smoothing:antialiased;transition:background .45s ease,color .35s ease;
+    canvas {
+      width: 100%;
+      max-width: 480px;
+      height: 250px;
+      border-radius: 16px;
+      background: rgba(0, 0, 0, 0.25);
     }
 
-    /* کارت */
-    .card{
-      width:100%;max-width:760px;border-radius:14px;padding:18px;background:var(--card);
-      box-shadow:var(--shadow);position:relative;display:flex;flex-direction:column;gap:12px;
-      transition:transform .45s cubic-bezier(.2,.9,.2,1),box-shadow .35s;
-      will-change:transform;
-      overflow:hidden;
+    .quote {
+      margin-top: 24px;
+      font-size: 0.98rem;
+      line-height: 2;
+      color: var(--muted);
+      opacity: 0;
+      transform: translateY(12px);
+      transition: all 1.8s cubic-bezier(0.16, 1, 0.3, 1);
+      font-weight: 300;
     }
-    .card:hover{transform:translateY(-6px) scale(1.01)}
-    .card::before{
-      content:"";position:absolute;inset:0;background:linear-gradient(120deg, rgba(255,255,255,0.02), transparent 30%);pointer-events:none;
+    .quote.show {
+      opacity: 0.95;
+      transform: translateY(0);
     }
 
-    header{display:flex;align-items:center;justify-content:space-between;gap:12px}
-    .title-group{display:flex;flex-direction:column;align-items:flex-end}
-    h1{font-size:1.05rem;margin:0}
-    p.lead{margin:0;color:var(--muted);font-size:.95rem;transition:color .25s}
-
-    .header-actions{display:flex;align-items:center;gap:10px}
-
-    .theme-toggle{
-      display:inline-flex;align-items:center;justify-content:center;border:0;background:transparent;
-      padding:.45rem;border-radius:10px;cursor:pointer;color:var(--text);
-      width:48px;height:48px;flex:0 0 48px;
-      transition:background .25s ease, transform .12s ease, box-shadow .25s;
-      box-shadow:0 6px 18px rgba(0,0,0,0.04);
-      background:linear-gradient(180deg, rgba(255,255,255,0.02), transparent);
+    .restart-btn {
+      margin-top: 20px;
+      background: transparent;
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      color: var(--muted);
+      padding: 6px 18px;
+      border-radius: 99px;
+      cursor: pointer;
+      font-size: 0.82rem;
+      transition: all .2s ease;
+      font-family: inherit;
     }
-    .theme-toggle:hover{transform:translateY(-2px);box-shadow:0 10px 30px rgba(0,0,0,0.06)}
-    .theme-toggle svg{width:22px;height:22px;display:block;transition:transform .28s cubic-bezier(.2,.9,.2,1),opacity .2s;fill:currentColor}
-
-    #showAllBtn{
-      padding:.45rem .75rem;border-radius:10px;font-weight:700;background:var(--accent-grad);border:0;color:#051223;cursor:pointer;
-      transition:filter .18s ease, transform .12s;
-    }
-    #showAllBtn:hover{filter:brightness(.98);transform:translateY(-2px)}
-
-    .controls{display:flex;gap:8px;align-items:center;justify-content:flex-end;flex-wrap:wrap;margin-top:6px}
-    input[type="password"]{
-      background:transparent;border:1px solid rgba(0,0,0,0.06);padding:.7rem .9rem;border-radius:10px;color:var(--text);
-      min-width:200px;outline:none;font-size:1rem;transition:box-shadow .18s, border-color .18s, background .18s;
-    }
-    input[type="password"]:focus{
-      box-shadow:0 6px 20px rgba(0,0,0,0.06);border-color:rgba(0,0,0,0.12);
-    }
-    body.dark input[type="password"]{border-color:rgba(255,255,255,0.06)}
-
-    .message{
-      margin-top:8px;padding:16px;border-radius:12px;background:linear-gradient(180deg, rgba(255,255,255,0.02), transparent);
-      color:var(--text);line-height:1.85;white-space:pre-wrap;max-height:58vh;overflow:auto;border:1px solid rgba(0,0,0,0.03);
-      transition:background .35s,color .25s;
-    }
-    .message.full{box-shadow:0 10px 30px rgba(0,0,0,0.06);border-color:rgba(255,255,255,0.02)}
-
-    .audio-controls{display:flex;gap:8px;justify-content:flex-end;margin-top:8px}
-    .audio-controls button, .back{
-      padding:.45rem .6rem;border-radius:8px;border:0;background:transparent;color:var(--text);cursor:pointer;transition:color .18s;
-    }
-    .back{margin-left:auto;margin-top:12px;padding:.55rem .8rem;border-radius:8px;border:1px solid rgba(0,0,0,0.04);background:transparent;color:var(--muted);cursor:pointer}
-
-    .audio-controls button:hover, .back:hover{color:var(--muted);transform:translateY(-2px)}
-
-    @media (max-width:520px){
-      .card{padding:14px}
-      input[type="password"]{min-width:140px;width:100%}
-      .controls{flex-direction:column;align-items:stretch}
-      .audio-controls{justify-content:flex-start}
-      .theme-toggle{width:42px;height:42px}
+    .restart-btn:hover {
+      color: #fff;
+      border-color: rgba(255, 255, 255, 0.3);
+      transform: translateY(-1px);
     }
   </style>
 </head>
 <body>
-  <main class="card" role="main" aria-labelledby="mainTitle">
-    <header>
-      <div class="title-group">
-        <h1 id="mainTitle">نامه‌ای برای تو</h1>
-        <p id="leadText" class="lead">برای دیدن نامه، رمز را وارد کن</p>
-      </div>
 
-      <div class="header-actions">
-        <button id="showAllBtn" title="نمایش کامل" style="display:none">نمایش کامل</button>
-
-        <button id="themeToggle" class="theme-toggle" aria-label="تغییر تم" title="تغییر تم">
-          <svg id="iconMoon" viewBox="0 0 24 24" aria-hidden="true">
-            <path d="M21.64 13.14a9 9 0 11-10.78-10.78 7 7 0 1010.78 10.78z"></path>
-          </svg>
-          <svg id="iconSun" viewBox="0 0 24 24" aria-hidden="true" style="opacity:0;transform:scale(.8)">
-            <g>
-              <circle cx="12" cy="12" r="4"></circle>
-              <g stroke="currentColor" stroke-width="1.4" stroke-linecap="round">
-                <line x1="12" y1="2" x2="12" y2="4"></line>
-                <line x1="12" y1="20" x2="12" y2="22"></line>
-                <line x1="2" y1="12" x2="4" y2="12"></line>
-                <line x1="20" y1="12" x2="22" y2="12"></line>
-                <line x1="4.5" y1="4.5" x2="6" y2="6"></line>
-                <line x1="18" y1="18" x2="19.5" y2="19.5"></line>
-                <line x1="4.5" y1="19.5" x2="6" y2="18"></line>
-                <line x1="18" y1="6" x2="19.5" y2="4.5"></line>
-              </g>
-            </g>
-          </svg>
-        </button>
-      </div>
-    </header>
-
-    <div id="controls" class="controls" role="form" aria-label="کنترل ورود">
-      <input id="passwordInput" type="password" placeholder="رمز را وارد کنید…" aria-label="رمز" />
-      <button id="openBtn" class="btn" style="background:var(--accent-grad);color:#051223;border-radius:10px;padding:.6rem .9rem;border:0;cursor:pointer">باز کردن نامه</button>
+  <main class="card">
+    <canvas id="artCanvas" width="480" height="250"></canvas>
+    
+    <div id="quoteText" class="quote">
+      روایتِ دو خط؛<br>
+      که در نقطه‌ای از زمان به هم رسیدند، نور بخشیدند،<br>
+      و آرام به سوی دو بی‌نهایتِ جداگانه جاری شدند.
     </div>
 
-    <div id="typedText" class="message" aria-live="polite"></div>
-
-    <div id="audioControls" class="audio-controls" hidden>
-      <audio id="loveAudio" src="nakhoda.mp3"></audio>
-      <button id="playAudio" type="button">پخش</button>
-      <button id="pauseAudio" type="button">توقف</button>
-      <button id="restartAudio" type="button">پخش مجدد</button>
-    </div>
-
-    <button id="backBtn" class="back">بازگشت</button>
+    <button id="replayBtn" class="restart-btn">مشاهده دوباره</button>
   </main>
 
   <script>
-    const CORRECT_PASSWORD = "sara";
-    const loveMessage = `سارای عزیزم،
+    const canvas = document.getElementById('artCanvas');
+    const ctx = canvas.getContext('2d');
+    const quoteText = document.getElementById('quoteText');
+    const replayBtn = document.getElementById('replayBtn');
 
-سلام…
-امیدوارم حالت خوب باشه، نه فقط امروز، بلکه همیشه.
-امیدوارم هر جا که هستی، موفقیت همراهت باشه و آرامش توی دلت جریان داشته باشه.
+    let animFrame = null;
 
-امروز که دارم این نامه رو برات می‌نویسم، دومین سالگرد با هم بودنمونه.
-دو سالی که پر از خاطره بود… پر از لحظه‌هایی که گاهی شیرین بودن، گاهی تلخ، گاهی پر از خنده، گاهی پر از اشک.
-روزهایی که با هم گذروندیم، از استرس و اضطراب گرفته تا شادی و آرامش، از ناامیدی تا امید دوباره.
-اما همیشه، حتی توی سخت‌ترین لحظه‌ها، سعی کردیم کنار هم بخندیم… نه به هم، بلکه با هم.
+    function startVisualStory() {
+      quoteText.classList.remove('show');
+      cancelAnimationFrame(animFrame);
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
 
-یادته اون روزایی که صبح تا عصر کنار هم بودیم؟
-با هم می‌رفتیم دانشگاه، توی جال عمران چای می‌خوردیم،
-سوار مترو می‌شدیم، توی پارک قدم می‌زدیم و درباره‌ی آینده حرف می‌زدیم…
-رویا می‌ساختیم، نقشه می‌کشیدیم، و با چشم‌هامون آینده رو تصور می‌کردیم.
+      let t = 0;
+      const duration = 240; // حدود ۴ ثانیه انیمیشن نرم
+      const cx = canvas.width / 2;
+      const cy = canvas.height / 2;
 
-لحظه‌هایی بودن که شاید هیچ‌وقت فراموش نکنیم.
-لحظه‌هایی که توی خاطراتمون ثبت شدن، مثل عکس‌هایی که هیچ‌وقت رنگ نمی‌بازن.
+      function render() {
+        // ایجاد افکت دنباله نوری محو
+        ctx.fillStyle = 'rgba(7, 14, 24, 0.14)';
+        ctx.fillRect(0, 0, canvas.width, canvas.height);
 
-اما امسال، بر خلاف سال قبل، شاید هردومون اون‌قدر خوشحال نیستیم.
-رابطه‌مون به مرحله‌ای رسیده که نه تو خواستش بودی، نه من.
-پذیرفتنش سخته… خیلی سخت.
-هیچ‌وقت نمی‌خواستیم به این نقطه برسیم، اما رسیدیم.
+        const progress = t / duration;
+        let x1, y1, x2, y2;
 
-تو مسیرت رو انتخاب کردی… مهاجرت.
-و من موندم با خاطره‌ها، با لحظه‌هایی که هنوز توی ذهنم زنده‌ان.
-با صدای خنده‌هات، با نگاهت، با حرف‌هایی که نصفه موندن.
+        if (progress < 0.4) {
+          // فاز ۱: نزدیک شدن به هم از دو نقطه متفاوت
+          const p = progress / 0.4;
+          x1 = 40 + p * (cx - 40);
+          y1 = 50 + p * (cy - 50);
 
-نمی‌خوام این نامه فقط درباره‌ی رفتنت باشه.
-می‌خوام بدونی که هنوز، با تمام وجود، دوستت دارم.
-نه به خاطر خاطره‌ها، بلکه به خاطر خودت…
-به خاطر اون دختری که توی شلوغی‌های مترو دستم رو محکم گرفت،
-به خاطر اون لحظه‌ای که توی پارک گفتی: «کنار تو، همه‌چی آرومه.»
+          x2 = canvas.width - 40 - p * (canvas.width - 40 - cx);
+          y2 = canvas.height - 50 - p * (canvas.height - 50 - cy);
+        } else if (progress < 0.6) {
+          // فاز ۲: چرخش مداری و همگرایی در مرکز
+          const subP = (progress - 0.4) / 0.2;
+          const angle = subP * Math.PI * 2;
+          const r = 20 * (1 - subP);
+          x1 = cx + Math.cos(angle) * r;
+          y1 = cy + Math.sin(angle) * r;
+          x2 = cx - Math.cos(angle) * r;
+          y2 = cy - Math.sin(angle) * r;
 
-سارا جان،
-اگه یه روزی این نامه رو دوباره بخونی،
-بدون که یه نفر، یه جایی، هنوز با عشق بهت فکر می‌کنه.
-نه با حسرت، بلکه با لبخند.
-با آرزوی بهترین‌ها… برای تو، برای آینده‌ات، برای قلبت.
+          // جرقه و درخشش مرکزی
+          ctx.beginPath();
+          ctx.arc(cx, cy, 14, 0, Math.PI * 2);
+          ctx.fillStyle = 'rgba(255, 255, 255, 0.2)';
+          ctx.fill();
+        } else {
+          // فاز ۳: دور شدن ملایم به بی‌نهایت
+          const p = (progress - 0.6) / 0.4;
+          x1 = cx - p * (cx - 30);
+          y1 = cy + p * (canvas.height - 30 - cy);
 
-با عشق،
-رضا`;
-
-    // المان‌ها
-    const bodyEl = document.body;
-    const themeToggle = document.getElementById('themeToggle');
-    const iconMoon = document.getElementById('iconMoon');
-    const iconSun = document.getElementById('iconSun');
-    const showAllBtn = document.getElementById('showAllBtn');
-
-    const controlsEl = document.getElementById('controls');
-    const leadText = document.getElementById('leadText');
-    const passwordInput = document.getElementById('passwordInput');
-    const openBtn = document.getElementById('openBtn');
-    const typedText = document.getElementById('typedText');
-    const audioControls = document.getElementById('audioControls');
-    const loveAudio = document.getElementById('loveAudio');
-    const playAudio = document.getElementById('playAudio');
-    const pauseAudio = document.getElementById('pauseAudio');
-    const restartAudio = document.getElementById('restartAudio');
-    const backBtn = document.getElementById('backBtn');
-
-    // تنظیم تم پیش‌فرض: روشن
-    function setTheme(isDark){
-      if (isDark) {
-        bodyEl.classList.add('dark');
-        iconMoon.style.opacity = '0'; iconMoon.style.transform = 'scale(.8)';
-        iconSun.style.opacity = '1'; iconSun.style.transform = 'scale(1)';
-      } else {
-        bodyEl.classList.remove('dark');
-        iconMoon.style.opacity = '1'; iconMoon.style.transform = 'scale(1)';
-        iconSun.style.opacity = '0'; iconSun.style.transform = 'scale(.8)';
-      }
-      try{ sessionStorage.setItem('prefersDark', isDark ? '1' : '0'); }catch(e){}
-    }
-
-    try{
-      const pref = sessionStorage.getItem('prefersDark');
-      setTheme(pref === '1');
-    }catch(e){ setTheme(false); }
-
-    themeToggle.addEventListener('click', () => {
-      const willDark = !bodyEl.classList.contains('dark');
-      setTheme(willDark);
-      themeToggle.animate([{transform:'scale(.98)'},{transform:'scale(1)'}],{duration:140});
-    });
-
-    // تایپ متن (بدون اسکرول خودکار)
-    let typingInterval = null;
-    function startTyping(prefix = '', speed = 36){
-      clearInterval(typingInterval);
-      typedText.classList.remove('full');
-      typedText.textContent = prefix;
-      let i = 0;
-      const txt = loveMessage;
-      typingInterval = setInterval(()=>{
-        if (i >= txt.length){
-          clearInterval(typingInterval);
-          typedText.classList.add('full');
-          return;
+          x2 = cx + p * (canvas.width - 30 - cx);
+          y2 = cy - p * (cy - 30);
         }
-        typedText.textContent += txt[i++];
-        // مهم: هیچ دستوری برای تغییر typedText.scrollTop وجود ندارد
-      }, speed);
+
+        // ذره ۱
+        ctx.beginPath();
+        ctx.arc(x1, y1, 3.5, 0, Math.PI * 2);
+        ctx.fillStyle = '#7be0c7';
+        ctx.shadowColor = '#7be0c7';
+        ctx.shadowBlur = 14;
+        ctx.fill();
+
+        // ذره ۲
+        ctx.beginPath();
+        ctx.arc(x2, y2, 3.5, 0, Math.PI * 2);
+        ctx.fillStyle = '#6bd4ff';
+        ctx.shadowColor = '#6bd4ff';
+        ctx.shadowBlur = 14;
+        ctx.fill();
+
+        ctx.shadowBlur = 0;
+
+        t++;
+        if (t <= duration) {
+          animFrame = requestAnimationFrame(render);
+        } else {
+          quoteText.classList.add('show');
+        }
+      }
+
+      render();
     }
 
-    function showAllInstant(){
-      clearInterval(typingInterval);
-      typedText.textContent = loveMessage;
-      typedText.classList.add('full');
-      // مهم: باز هم هیچ عمل اسکرول خودکاری انجام نمی‌شود
-    }
-
-    // reveal/reset
-    function revealLetter(){
-      controlsEl.style.display = 'none';
-      leadText.style.display = 'none';
-      showAllBtn.style.display = 'inline-block';
-      audioControls.hidden = false;
-      typedText.textContent = 'لطفاً صدای گوشیتو باز کن...\n\n';
-      setTimeout(()=>{ startTyping(typedText.textContent, 36); loveAudio.play().catch(()=>{}); }, 300);
-    }
-
-    function resetToAuth(){
-      controlsEl.style.display = '';
-      leadText.style.display = '';
-      showAllBtn.style.display = 'none';
-      audioControls.hidden = true;
-      typedText.textContent = '';
-      loveAudio.pause(); loveAudio.currentTime = 0;
-      clearInterval(typingInterval);
-      passwordInput.value = '';
-      passwordInput.focus();
-    }
-
-    openBtn.addEventListener('click', ()=> {
-      const v = (passwordInput.value||'').trim();
-      if (v === CORRECT_PASSWORD) revealLetter();
-      else typedText.textContent = 'رمز رو اشتباه وارد کردی.';
-    });
-
-    showAllBtn.addEventListener('click', ()=> {
-      showAllInstant();
-      loveAudio.pause(); loveAudio.currentTime = 0;
-    });
-
-    playAudio && playAudio.addEventListener('click', ()=> loveAudio.play().catch(()=>{}));
-    pauseAudio && pauseAudio.addEventListener('click', ()=> loveAudio.pause());
-    restartAudio && restartAudio.addEventListener('click', ()=> { loveAudio.currentTime = 0; loveAudio.play().catch(()=>{}); });
-
-    backBtn.addEventListener('click', resetToAuth);
-    passwordInput.addEventListener('keydown', (e)=>{ if(e.key==='Enter') openBtn.click(); });
-    window.addEventListener('load', ()=> passwordInput.focus());
+    replayBtn.addEventListener('click', startVisualStory);
+    window.addEventListener('load', startVisualStory);
   </script>
 </body>
 </html>
-
-
